@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNavigator - AI College Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation Dashboard -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-brain-circuit"></i>
+                    </div>
+                    <div>
+                        <h1 class="logo-title">CampusNavigator</h1>
+                        <span class="logo-subtitle">AI College Agent</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Agent Description -->
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-robot"></i> Autonomous Assistant</h3>
+                    <p>I can help guide you through complex academic, transport, and canteen schedules, parsing your constraints and fetching external tools dynamically.</p>
+                </div>
+
+                <!-- Live Memory Indicator Panel -->
+                <div class="memory-panel">
+                    <h3><i class="fa-solid fa-microchip"></i> Agent Context Memory</h3>
+                    <div class="memory-grid">
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-user"></i> Name:</span>
+                            <span id="mem-name" class="mem-value">Student</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-graduation-cap"></i> Courses:</span>
+                            <span id="mem-courses" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-star"></i> Interests:</span>
+                            <span id="mem-interests" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-utensils"></i> Diet Pref:</span>
+                            <span id="mem-diet" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-wallet"></i> Budget:</span>
+                            <span id="mem-budget" class="mem-value">None</span>
+                        </div>
+                    </div>
+                    <!-- Manual Preference Override -->
+                    <details class="memory-editor">
+                        <summary>Edit Preferences</summary>
+                        <form id="mem-form" onsubmit="manualUpdateMemory(event)">
+                            <div class="form-group">
+                                <label for="input-name">Name:</label>
+                                <input type="text" id="input-name" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-courses">Course (e.g. CSE):</label>
+                                <input type="text" id="input-courses" placeholder="CSE, DS, AIML">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-interests">Interests:</label>
+                                <input type="text" id="input-interests" placeholder="AI, Coding, Sports">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-diet">Diet:</label>
+                                <select id="input-diet">
+                                    <option value="">None</option>
+                                    <option value="veg">Vegetarian</option>
+                                    <option value="non-veg">Non-Vegetarian</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-budget">Budget (Rs.):</label>
+                                <input type="number" id="input-budget" placeholder="100">
+                            </div>
+                            <button type="submit" class="save-mem-btn">Update Memory</button>
+                        </form>
+                    </details>
+                </div>
+
+                <!-- Example Multi-Step Complex Queries -->
+                <div class="suggestions-section">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Try Complex Planner:</h3>
+                    <div class="suggestions-list">
+                        <button class="suggest-btn" onclick="askPreset('I\'m a CSE student with Rs. 100 budget. Find chicken biryani and check mid-term exam schedules.')">
+                            <span class="suggest-title">CSE Lunch & Exams</span>
+                            <span class="suggest-desc">Checks budget constraints and midterm calendar.</span>
+                        </button>
+                        <button class="suggest-btn" onclick="askPreset('I am interested in AI. Find Route 8 bus driver and tell me a programming joke for a study break.')">
+                            <span class="suggest-title">Bus Driver & Study Break</span>
+                            <span class="suggest-desc">Finds transport contact info and hits external JokeAPI.</span>
+                        </button>
+                        <button class="suggest-btn" onclick="askPreset('My budget is Rs. 50. Recommend vegetarian canteen items and show me a computer science quiz question.')">
+                            <span class="suggest-title">Budget Snack & Trivia Quiz</span>
+                            <span class="suggest-desc">Filters items under budget and hits Open Trivia DB.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search History Panel -->
+                <div class="history-section" id="history-section" style="display: none;">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Search History:</h3>
+                    <div class="history-list" id="history-list">
+                        <!-- Dynamic history search buttons will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <!-- Status Indicators -->
+                <div class="status-indicator">
+                    <span id="status-dot" class="status-dot online"></span>
+                    <span id="system-status">Agent: Idle</span>
+                </div>
+                <button class="clear-btn" onclick="clearChat()">
+                    <i class="fa-solid fa-trash-can"></i> Clear Chat
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Panel Area -->
+        <main class="chat-container">
+            <!-- Navbar Header -->
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2><i class="fa-solid fa-brain-circuit" style="margin-right: 8px; color: var(--accent-primary);"></i>CampusNavigator</h2>
+                    <p>NNRG College Agent Dashboard</p>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Message Feed -->
+            <div class="chat-feed" id="chat-feed">
+                <!-- Welcome Message -->
+                <div class="message assistant-message welcome-msg">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble">
+                        <p>Welcome to NNRG Campus! 🎓 I am <strong>CampusNavigator</strong>, your autonomous agent.</p>
+                        <p>I possess multi-step planning, tool orchestration, and persistent context memory. Try typing a complex request, or use one of the custom triggers on the left sidebar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input form -->
+            <div class="chat-input-container">
+                <form id="chat-form" onsubmit="handleSendMessage(event)">
+                    <input type="text" id="chat-input" placeholder="Ask about canteen menu, buses, exams, or start a multi-step task..." autocomplete="off" required>
+                    <button type="submit" class="send-btn" id="send-btn" aria-label="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer Required Branding -->
+            <footer class="app-footer">
+                <p>Designed and Built by <strong>Ramya</strong> | Built for <strong>GENAI Internship - Milestone 2</strong></p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Markdown Parser Library (marked) for formatting responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom Client Logic JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
