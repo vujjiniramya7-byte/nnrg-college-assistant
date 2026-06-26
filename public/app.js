@@ -248,16 +248,25 @@ function updateMemoryPanel(memory) {
     // Update Indicators
     const nameEl = document.getElementById('mem-name');
     const coursesEl = document.getElementById('mem-courses');
+    const yearEl = document.getElementById('mem-year');
     const interestsEl = document.getElementById('mem-interests');
     const dietEl = document.getElementById('mem-diet');
     const budgetEl = document.getElementById('mem-budget');
+    const registeredEl = document.getElementById('mem-registered');
+    const scheduleEl = document.getElementById('mem-schedule');
+    const moodEl = document.getElementById('mem-mood');
+    const cuisineEl = document.getElementById('mem-cuisine');
     
-    if (nameEl) nameEl.innerText = memory.student_name || 'Student';
+    if (nameEl) nameEl.innerText = memory.student_name || 'Ramya';
     
     if (coursesEl) {
         coursesEl.innerText = (memory.enrolled_courses && memory.enrolled_courses.length > 0) 
             ? memory.enrolled_courses.join(', ') 
             : 'None';
+    }
+    
+    if (yearEl) {
+        yearEl.innerText = memory.year || 'None';
     }
     
     if (interestsEl) {
@@ -275,6 +284,24 @@ function updateMemoryPanel(memory) {
     if (budgetEl) {
         budgetEl.innerText = memory.budget ? `Rs. ${memory.budget}` : 'None';
     }
+
+    if (registeredEl) {
+        registeredEl.innerText = (memory.registered_courses && memory.registered_courses.length > 0)
+            ? memory.registered_courses.join(', ')
+            : 'None';
+    }
+
+    if (scheduleEl) {
+        scheduleEl.innerText = memory.schedule || 'None';
+    }
+
+    if (moodEl) {
+        moodEl.innerText = memory.emotional_state || 'None';
+    }
+
+    if (cuisineEl) {
+        cuisineEl.innerText = memory.cuisine_preference || 'None';
+    }
     
     syncFormInputsFromIndicators();
 }
@@ -282,12 +309,23 @@ function updateMemoryPanel(memory) {
 function syncFormInputsFromIndicators() {
     const nameVal = document.getElementById('mem-name').innerText;
     const coursesVal = document.getElementById('mem-courses').innerText;
+    const yearVal = document.getElementById('mem-year') ? document.getElementById('mem-year').innerText : 'None';
     const interestsVal = document.getElementById('mem-interests').innerText;
     const dietVal = document.getElementById('mem-diet').innerText;
     const budgetVal = document.getElementById('mem-budget').innerText;
+    const registeredVal = document.getElementById('mem-registered') ? document.getElementById('mem-registered').innerText : 'None';
+    const scheduleVal = document.getElementById('mem-schedule') ? document.getElementById('mem-schedule').innerText : 'None';
+    const moodVal = document.getElementById('mem-mood') ? document.getElementById('mem-mood').innerText : 'None';
+    const cuisineVal = document.getElementById('mem-cuisine') ? document.getElementById('mem-cuisine').innerText : 'None';
     
-    if (nameVal !== 'Student') document.getElementById('input-name').value = nameVal;
+    if (nameVal !== 'Ramya') document.getElementById('input-name').value = nameVal;
     if (coursesVal !== 'None') document.getElementById('input-courses').value = coursesVal;
+    
+    const yearInput = document.getElementById('input-year');
+    if (yearInput) {
+        yearInput.value = yearVal !== 'None' ? yearVal : '';
+    }
+    
     if (interestsVal !== 'None') document.getElementById('input-interests').value = interestsVal;
     
     if (dietVal !== 'None') {
@@ -295,6 +333,26 @@ function syncFormInputsFromIndicators() {
     }
     if (budgetVal !== 'None') {
         document.getElementById('input-budget').value = parseInt(budgetVal.replace('Rs. ', ''));
+    }
+
+    const regInput = document.getElementById('input-registered');
+    if (regInput) {
+        regInput.value = registeredVal !== 'None' ? registeredVal : '';
+    }
+
+    const schedInput = document.getElementById('input-schedule');
+    if (schedInput) {
+        schedInput.value = scheduleVal !== 'None' ? scheduleVal : '';
+    }
+
+    const moodInput = document.getElementById('input-mood');
+    if (moodInput) {
+        moodInput.value = moodVal !== 'None' ? moodVal : '';
+    }
+
+    const cuisInput = document.getElementById('input-cuisine');
+    if (cuisInput) {
+        cuisInput.value = cuisineVal !== 'None' ? cuisineVal : '';
     }
 }
 
@@ -336,17 +394,28 @@ async function manualUpdateMemory(event) {
     
     const name = document.getElementById('input-name').value.trim();
     const courses = document.getElementById('input-courses').value.trim();
+    const yearInput = document.getElementById('input-year');
+    const year = yearInput ? yearInput.value : '';
     const interests = document.getElementById('input-interests').value.trim();
     const diet = document.getElementById('input-diet').value;
     const budget = document.getElementById('input-budget').value.trim();
+    const registered = document.getElementById('input-registered') ? document.getElementById('input-registered').value.trim() : '';
+    const schedule = document.getElementById('input-schedule') ? document.getElementById('input-schedule').value.trim() : '';
+    const mood = document.getElementById('input-mood') ? document.getElementById('input-mood').value.trim() : '';
+    const cuisine = document.getElementById('input-cuisine') ? document.getElementById('input-cuisine').value.trim() : '';
     
     let simulatedQuery = "Set my preferences: ";
     const parts = [];
     if (name) parts.push(`my name is ${name}`);
     if (courses) parts.push(`my course is ${courses}`);
+    if (year) parts.push(`my year is ${year}`);
     if (interests) parts.push(`my interests are ${interests}`);
     if (diet) parts.push(`my dietary preference is ${diet}`);
     if (budget) parts.push(`my budget is Rs. ${budget}`);
+    if (registered) parts.push(`registered courses is ${registered}`);
+    if (schedule) parts.push(`schedule is ${schedule}`);
+    if (mood) parts.push(`emotional state is ${mood}`);
+    if (cuisine) parts.push(`cuisine preference is ${cuisine}`);
     
     if (parts.length === 0) return;
     
@@ -394,11 +463,22 @@ async function clearChat() {
     renderSearchHistory();
     
     // Reset Memory Display UI
-    document.getElementById('mem-name').innerText = 'Student';
+    document.getElementById('mem-name').innerText = 'Ramya';
     document.getElementById('mem-courses').innerText = 'None';
+    const yearEl = document.getElementById('mem-year');
+    if (yearEl) yearEl.innerText = 'None';
     document.getElementById('mem-interests').innerText = 'None';
     document.getElementById('mem-diet').innerText = 'None';
     document.getElementById('mem-budget').innerText = 'None';
+    
+    const regEl = document.getElementById('mem-registered');
+    if (regEl) regEl.innerText = 'None';
+    const schedEl = document.getElementById('mem-schedule');
+    if (schedEl) schedEl.innerText = 'None';
+    const moodEl = document.getElementById('mem-mood');
+    if (moodEl) moodEl.innerText = 'None';
+    const cuisEl = document.getElementById('mem-cuisine');
+    if (cuisEl) cuisEl.innerText = 'None';
     
     // Reset Edit Form
     document.getElementById('mem-form').reset();

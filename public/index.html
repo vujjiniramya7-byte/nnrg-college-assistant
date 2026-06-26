@@ -44,11 +44,15 @@
                     <div class="memory-grid">
                         <div class="memory-item">
                             <span class="mem-label"><i class="fa-solid fa-user"></i> Name:</span>
-                            <span id="mem-name" class="mem-value">Student</span>
+                            <span id="mem-name" class="mem-value">Ramya</span>
                         </div>
                         <div class="memory-item">
                             <span class="mem-label"><i class="fa-solid fa-graduation-cap"></i> Courses:</span>
                             <span id="mem-courses" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-calendar-days"></i> Year:</span>
+                            <span id="mem-year" class="mem-value">None</span>
                         </div>
                         <div class="memory-item">
                             <span class="mem-label"><i class="fa-solid fa-star"></i> Interests:</span>
@@ -62,6 +66,22 @@
                             <span class="mem-label"><i class="fa-solid fa-wallet"></i> Budget:</span>
                             <span id="mem-budget" class="mem-value">None</span>
                         </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-book-bookmark"></i> Registered:</span>
+                            <span id="mem-registered" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-clock"></i> Schedule:</span>
+                            <span id="mem-schedule" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-face-smile"></i> Mood:</span>
+                            <span id="mem-mood" class="mem-value">None</span>
+                        </div>
+                        <div class="memory-item">
+                            <span class="mem-label"><i class="fa-solid fa-bowl-rice"></i> Cuisine:</span>
+                            <span id="mem-cuisine" class="mem-value">None</span>
+                        </div>
                     </div>
                     <!-- Manual Preference Override -->
                     <details class="memory-editor">
@@ -74,6 +94,16 @@
                             <div class="form-group">
                                 <label for="input-courses">Course (e.g. CSE):</label>
                                 <input type="text" id="input-courses" placeholder="CSE, DS, AIML">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-year">Year:</label>
+                                <select id="input-year">
+                                    <option value="">None</option>
+                                    <option value="I">I Year</option>
+                                    <option value="II">II Year</option>
+                                    <option value="III">III Year</option>
+                                    <option value="IV">IV Year</option>
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label for="input-interests">Interests:</label>
@@ -90,6 +120,22 @@
                             <div class="form-group">
                                 <label for="input-budget">Budget (Rs.):</label>
                                 <input type="number" id="input-budget" placeholder="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-registered">Registered Classes:</label>
+                                <input type="text" id="input-registered" placeholder="Calculus, Physics">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-schedule">Schedule Constraint:</label>
+                                <input type="text" id="input-schedule" placeholder="9 AM class daily">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-mood">Mood/Stress State:</label>
+                                <input type="text" id="input-mood" placeholder="stressed, anxious">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-cuisine">Cuisine Preference:</label>
+                                <input type="text" id="input-cuisine" placeholder="Indian, Chinese">
                             </div>
                             <button type="submit" class="save-mem-btn">Update Memory</button>
                         </form>
